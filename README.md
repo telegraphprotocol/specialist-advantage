@@ -127,3 +127,17 @@ The script recalculates counts, paired outcomes, progression, recorded costs and
 ## Independent evidence
 
 The numerical dataset and script reproduce statistics from the consolidated grades. Full independent review additionally requires the original requests, full consumer-facing answers, grading requirements, assessments, contemporaneous references and execution configurations. These are not all included in the numerical dataset. Independent substantive review of the consolidated grades remains outstanding. No independent factual certification or total-cost comparison follows from numerical reproduction.
+
+## Complete benchmark evidence
+
+Explore all [299 original benchmark prompts](benchmark/REQUESTS.md),
+5,382 delivered response records, individual assessments, assessment
+requirements and available reference evidence across all four executions.
+
+See the [benchmark documentation](benchmark/README.md) for the complete
+dataset, execution configurations and verification instructions.
+
+To verify the benchmark evidence and reproduce the results:
+
+    python3 benchmark/verify.py
+    python3 reproduce.py

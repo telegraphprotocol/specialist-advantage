@@ -1,0 +1,12 @@
+{
+  "grading": {"assessor": "Claude Opus 5.5", "rubric_version": "1.0", "series": "consolidated sealed series"},
+  "executions": [
+    {"test":"t1","dates":"2026-12-03 to 2026-12-04","telegraph_revision_prefix":"72a252fb","comparator_access":"standalone inference, no external tools","systems":["TELEGRAPH","CLAUDE","KIMI","GEMINI"]},
+    {"test":"t2","dates":"2026-12-05","telegraph_revision_prefix":"b1e8fefe","comparator_access":"web-tool enabled","tool_configuration":{"CLAUDE":"Brave search and HTTP retrieval","KIMI":"Brave search and HTTP retrieval","GEMINI":"native Google Search and URL context","custom_harness_round_limit":6,"custom_harness_tool_call_limit":12,"reported_output_token_cap":8000},"systems":["TELEGRAPH","CLAUDE","KIMI","GEMINI"]},
+    {"test":"t3","dates":"2026-12-08","telegraph_revision_prefix":"334abcc8","comparator_access":"standalone inference, no external tools","systems":["TELEGRAPH","CLAUDE","GPT","KIMI","GEMINI"]},
+    {"test":"t3r","dates":"2026-12-09","telegraph_revision_prefix":"02a8a779","comparator_access":"standalone inference, no external tools","systems":["TELEGRAPH","CLAUDE","GPT","KIMI","GEMINI"]}
+  ],
+  "system_labels":{"TELEGRAPH":"Telegraph (recorded orchestration: Claude Sonnet 5.5)","CLAUDE":"Claude Sonnet 5.5","GPT":"GPT 6.1 Terra","KIMI":"Kimi K2.5","GEMINI":"Gemini 2.5 Flash"},
+  "latest_raw_comparator_configuration":{"CLAUDE":"Bedrock us.anthropic.claude-sonnet-5-5; effort high","GPT":"Bedrock us.openai.gpt-6.1-terra; effort not sent","KIMI":"Bedrock moonshotai.kimi-k2.5; effort not sent","GEMINI":"Vertex gemini-2.5-flash; effort high","max_output_tokens":16000,"comparator_script_sha256":"9d71bf85bae24f911a4239170b82245aaab5907fde394487cd18709a8b0fe756"},
+  "source":"Technical evidence reconciliation accompanying the editorial delivery package. Execution conditions are the documented historical configurations."
+}
