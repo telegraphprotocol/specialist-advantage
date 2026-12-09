@@ -28,16 +28,16 @@ This reduces the internal development required to expand intelligence coverage. 
 
 The benchmark covers 253 standard intelligence requests and 46 commercial workflows derived from applications built on Telegraph. The commercial workflows were selected from applications with relevant specialist intelligence available through the marketplace.
 
-Tests 1, 3 and the rerun compare Telegraph with standalone language models. Test 2 provides competing models with documented web retrieval tools. Telegraph used its integrated specialist providers, with Claude Sonnet 5.5 as its recorded orchestration model. External data access therefore differs between systems. The experiments compare end-to-end intelligence delivery under the stated conditions.
+Tests 1, 3 and the rerun compare Telegraph with standalone language models. Test 2 has custom tools enabled for the competing models. Telegraph used its integrated specialist providers, with Claude Sonnet 5.5 as its recorded orchestration model. External data access therefore differs between systems. The experiments compare end-to-end intelligence delivery under the stated conditions.
 
 | Execution | Date (2026) | Telegraph revision | Model and tool configuration | Answer records |
 |---|---|---|---|---:|
 | Test 1 | 3–4 December | `72a252fb` (historical run identity) | Standalone inference | 1,196 |
-| Test 2 | 5 December | `b1e8fefe` | Web-tool-enabled inference | 1,196 |
+| Test 2 | 5 December | `b1e8fefe` | Custom tools enabled | 1,196 |
 | Test 3 | 8 December | `334abcc8` | Standalone inference | 1,495 |
 | Test 3 rerun | 9 December | `02a8a779` | Standalone inference | 1,495 |
 
-All 299 requests per system remain in the denominators, including execution failures. The tool-enabled comparison has not been repeated on the latest revision. Exact deployment and configuration evidence varies by execution.
+All 299 requests per system remain in the denominators, including execution failures. The comparison with custom tools enabled has not been repeated on the latest revision. Exact deployment and configuration evidence varies by execution.
 
 ## Results
 
@@ -67,7 +67,7 @@ All 299 requests per system remain in the denominators, including execution fail
 
 A dash indicates that the model was not tested. These tables use the combined benchmark results; earlier provisional figures are not interchangeable with this series.
 
-Telegraph led standard intelligence fulfilment in all four executions. In Test 2 it fulfilled 15 more standard requests than the strongest tool-enabled comparator, Claude Sonnet 5.5, which led the commercial suite. In the latest standalone comparison, Telegraph fulfilled 225 standard requests and 23 commercial workflows.
+Telegraph led standard intelligence fulfilment in all four executions. In Test 2 it fulfilled 15 more standard requests than the strongest comparator with custom tools enabled, Claude Sonnet 5.5, which led the commercial suite. In the latest standalone comparison, Telegraph fulfilled 225 standard requests and 23 commercial workflows.
 
 ### Combined result
 
@@ -87,7 +87,7 @@ Standard fulfilment increased from 221 to 225. Of the 253 standard requests, 145
 
 The [category results](data/category_results.csv) cover five standard capability domains, 13 request families and ten commercial domains. The [commercial mission matrix](data/commercial_missions.csv) retains all 46 workflows, including incomplete and unsuccessful outcomes. Results are reported by domain, with the corresponding number of requests.
 
-![Standard capability domains, Test 2 (web tools)](figures/standard_domains_tools.png)
+![Standard capability domains, Test 2 (custom tools enabled)](figures/standard_domains_tools.png)
 
 ![Commercial domains, Test 3 rerun](figures/commercial_domains_raw.png)
 
