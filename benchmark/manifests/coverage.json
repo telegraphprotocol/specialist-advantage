@@ -1,0 +1,63 @@
+{
+  "counts": {
+    "t1": {
+      "requests": 299,
+      "answers": 1196,
+      "reference_entries": 632,
+      "original_seal_entries": 2995,
+      "benchmark_id": "stage2-qual60-72a252fb"
+    },
+    "t2": {
+      "requests": 299,
+      "answers": 1196,
+      "reference_entries": 632,
+      "original_seal_entries": 2995,
+      "benchmark_id": "stage2-ft3-1205"
+    },
+    "t3": {
+      "requests": 299,
+      "answers": 1495,
+      "reference_entries": 632,
+      "original_seal_entries": 3593,
+      "benchmark_id": "stage2-ft5-1208"
+    },
+    "t3r": {
+      "requests": 299,
+      "answers": 1495,
+      "reference_entries": 632,
+      "original_seal_entries": 3593,
+      "benchmark_id": "stage2-ft6-1209"
+    }
+  },
+  "unique_requests": 299,
+  "case_requirement_records": 1196,
+  "answer_assessment_records": 5382,
+  "reference_entries": 2528,
+  "original_seal_entries": 13176,
+  "redaction_events": 0,
+  "affected_records": 0,
+  "source_archive_sha256": "2f851450a274303a57642949c91dd6e1305a823e93a7632834ad22c773c1455c",
+  "repository_case_results_sha256": "5ac2f5cc0637a8757ec8a150bae735d00910b60d057fedbf80381e3358a75824",
+  "rubric_version": "1.0",
+  "status": "Public benchmark evidence export",
+  "original_packet_comparison": {
+    "exact_before_screening": 4194,
+    "telegraph_projected_before_screening": 1188,
+    "omitted_top_level_fields": [
+      "signal_hash",
+      "miner_id",
+      "intent_version",
+      "endpoint",
+      "format_version",
+      "reasoning",
+      "input_schema_version"
+    ]
+  },
+  "comparison_to_assessment_annex": {
+    "requests_and_requirements": 1196,
+    "responses": 5382,
+    "assessments": 5382,
+    "restored_example_strings": 6,
+    "restored_response_records": 3
+  }
+}
