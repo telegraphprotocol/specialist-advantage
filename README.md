@@ -8,7 +8,7 @@ Much of the intelligence needed to solve complex problems already exists. It is 
 
 A small engineering team built Telegraph to bring this intelligence together into a system that can grow and improve through an open marketplace. We call the resulting system a **Large Intelligence System (LIS)**. This research evaluates the intelligence it delivers against established language models.
 
-[Full research publication](https://telegraphprotocol.com/specialist-advantage) · [Benchmark evidence](benchmark/README.md) · [All 299 original prompts](benchmark/REQUESTS.md) · [Reproduce the results](#reproduce-the-numerical-results)
+[Synopsis](https://telegraphprotocol.com/specialist-advantage) · [Full research publication](https://telegraphprotocol.com/specialist-advantage/full-research) · [Benchmark evidence](benchmark/README.md) · [All 299 original prompts](benchmark/REQUESTS.md) · [Reproduce the results](#reproduce-the-numerical-results)
 
 ## Research at a glance
 
@@ -238,4 +238,4 @@ The published evidence supports independent review, but it is not a complete arc
 
 The benchmark measures the delivered intelligence of the complete LIS implementation, including marketplace access and its coordinating model. It does not isolate the contribution of individual components such as ranking, establish general superiority over frontier models, or establish production readiness. The scripts reproduce the recorded assessment statistics and export integrity; independent substantive factual reassessment remains separate.
 
-[Full research publication](https://telegraphprotocol.com/specialist-advantage) · [Benchmark evidence](benchmark/README.md) · [Original prompts](benchmark/REQUESTS.md)
+[Synopsis](https://telegraphprotocol.com/specialist-advantage) · [Full research publication](https://telegraphprotocol.com/specialist-advantage/full-research) · [Benchmark evidence](benchmark/README.md) · [Original prompts](benchmark/REQUESTS.md)
