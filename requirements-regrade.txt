@@ -1,0 +1,2 @@
+# Optional semantic grading only. Numerical reproduction remains dependency-free.
+jsonschema>=4.22,<5
