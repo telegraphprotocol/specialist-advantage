@@ -8,7 +8,7 @@ Telegraph is an open intelligence marketplace where people and businesses can pr
 
 By selecting and combining specialist intelligence, Telegraph has built a Large Intelligence System (LIS) that can grow in breadth, quality and complexity. This research evaluates the intelligence LIS delivers against established language models.
 
-[Research synopsis](https://telegraphprotocol.com/specialist-advantage) · [Evidence browser](https://telegraphprotocol.com/specialist-advantage/benchmark-evidence) · [Original prompts](benchmark/REQUESTS.md)
+[Research synopsis](https://telegraphprotocol.com/specialist-advantage) · [Evidence browser](https://telegraphprotocol.com/specialist-advantage/benchmark-evidence) · [Original prompts](benchmark/REQUESTS.md) · [Quick start](#quick-start)
 
 ## Findings
 
@@ -84,6 +84,61 @@ The first script checks the published evidence export. The second reproduces rec
 
 The original rubric was scoped to Test 2; the consolidated series uses the recorded framework. Results relate to the selected workload and documented configurations, not a general intelligence score. They do not isolate the contribution of individual components or establish total-cost superiority.
 
-## Independent semantic regrading
+## Quick start
 
-The optional [research runners](REGRADING.md) allow independent model-based regrading of the archived responses using the original locked contracts, rubric, grading instructions and available historical references, or submission of the original request strings to a new standalone model. These are new experiments, separate from the published assessments. Preview the complete archive without inference using `python3 regrade.py --test all --dry-run` after installing the optional validation dependency. See the [runner documentation](REGRADING.md) for model configuration, limitations and reproducibility instructions.
+The repository supports three separate operations: reproduce the published numerical results, independently regrade archived answers, and submit the original requests to another model. The latter two create new experiments; they do not overwrite the published research.
+
+### 1. Reproduce the published results
+
+No model, API key or third-party Python dependencies required. Clone the repository and run:
+
+```sh
+git clone https://github.com/telegraphprotocol/specialist-advantage.git
+cd specialist-advantage
+python3 benchmark/verify.py
+python3 reproduce.py
+```
+
+This checks the evidence export and reconciles the recorded numerical results across all 5,382 assessments. See [numerical reproduction](#reproduce-the-numerical-results) for the scope of the checks.
+
+### 2. Independently regrade the archived responses
+
+Requires Python 3.10+ and an OpenAI-compatible Chat Completions endpoint. Install the optional dependency and preview all archived grading packets without inference:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements-regrade.txt
+python3 regrade.py --test all --dry-run
+```
+
+Configure your evaluator using your provider's endpoint, model ID and API key (set the key securely in your environment; never commit it). There is no default model. The historical manifest identifies Claude Opus 5.5 as the original assessor.
+
+```sh
+export SA_BASE_URL='https://api.openai.com/v1'
+export SA_MODEL='YOUR_MODEL_ID'
+# Set SA_API_KEY securely in your environment before executing.
+```
+
+Start with one matched request (five archived answers), then run the latest complete execution if desired:
+
+```sh
+python3 regrade.py --test t3r --case CH01 --execute --out runs/smoke
+python3 regrade.py --test t3r --execute --out runs/latest --workers 2
+```
+
+To regrade all four executions, use `python3 regrade.py --test all --execute --out runs/full --workers 2`. The runner applies the archived rubric, locked requirements, grading instructions and available historical references, validates new assessments, and writes separate comparison results. Live inference incurs provider charges; missing historical evidence remains flagged. Independent grades may differ from the published assessments.
+
+### 3. Run the original requests against another standalone model
+
+Configure the candidate model using the same environment variables above, then run:
+
+```sh
+python3 run_benchmark.py --test t3r --dry-run
+python3 run_benchmark.py --test t3r --case CH01 --execute --out runs/candidate-smoke
+python3 run_benchmark.py --test t3r --execute --out runs/candidate --workers 2
+```
+
+This submits the original request strings to the selected standalone model and records its answers. It does not recreate the historical tool-enabled environment or automatically grade new responses; time-sensitive claims require fresh reference evidence.
+
+See [REGRADING.md](REGRADING.md) for all configuration options, Windows setup, local endpoints, cost controls, resumption, outputs and scientific limitations.
