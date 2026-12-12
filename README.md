@@ -83,3 +83,7 @@ The first script checks the published evidence export. The second reproduces rec
 | [figures/](figures/) | Charts in PNG and SVG |
 
 The original rubric was scoped to Test 2; the consolidated series uses the recorded framework. Results relate to the selected workload and documented configurations, not a general intelligence score. They do not isolate the contribution of individual components or establish total-cost superiority.
+
+## Independent semantic regrading
+
+The optional [research runners](REGRADING.md) allow independent model-based regrading of the archived responses using the original locked contracts, rubric, grading instructions and available historical references, or submission of the original request strings to a new standalone model. These are new experiments, separate from the published assessments. Preview the complete archive without inference using `python3 regrade.py --test all --dry-run` after installing the optional validation dependency. See the [runner documentation](REGRADING.md) for model configuration, limitations and reproducibility instructions.
